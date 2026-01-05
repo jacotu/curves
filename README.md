@@ -1,33 +1,38 @@
 # Bézier Handles Visualizer
 
-Веб-инструмент для визуализации кривых Безье из SVG файлов. Позволяет легко просматривать и настраивать ручки Безье для векторных объектов.
+Professional web-based tool for visualizing and editing Bézier curves from SVG files. Built with a clean, modern UI and powerful features for vector graphics professionals.
 
-## Возможности
+## Features
 
-- 📤 **Загрузка SVG файлов** - перетащите или выберите SVG файл для анализа
-- 🎨 **Настройка цветов** - настраиваемые цвета для входящих и исходящих ручек Безье
-- 🔵 **Формы элементов** - выбор между кругом и квадратом для якорных точек и ручек
-- 🎯 **Размеры элементов** - регулируемый размер ручек Безье
-- 🖌️ **Стилизация векторных объектов** - настройка заливки и обводки с возможностью включения/выключения
-- 📏 **Толщина обводки** - регулируемая толщина обводки векторных объектов
-- 🔗 **Линии соединения** - настраиваемые цвета и прозрачность линий, соединяющих якорные точки с ручками
-- 💾 **Экспорт SVG** - экспорт результата как полностью редактируемый SVG файл, совместимый с Adobe Illustrator
+- 📤 **SVG & Image Support** - Drag and drop SVG files or images (PNG, JPG) with auto-trace
+- 🎨 **Customizable Colors** - Adjustable colors for incoming and outgoing Bézier handles
+- 🔵 **Element Shapes** - Choose between circle and square for anchor points and handles
+- 🎯 **Adjustable Sizes** - Control handle size, stroke width, and inner dot size
+- 🖌️ **Vector Styling** - Customize fill and stroke with enable/disable options
+- 📏 **Stroke Width** - Adjustable stroke width for vector objects
+- 🔗 **Connection Lines** - Customizable colors, width, and opacity for handle connection lines
+- 📐 **Grid System** - Show grid with subdivisions, snap to grid, customizable colors
+- 🎯 **Selection Radius** - Adjustable point selection sensitivity
+- 📦 **Bounding Box** - Visualize object boundaries
+- 💾 **Export SVG** - Export result as fully editable SVG file, compatible with Adobe Illustrator
 
-## Использование
+## Usage
 
-1. Откройте `index.html` в современном веб-браузере
-2. Перетащите SVG файл в область загрузки или нажмите для выбора файла
-3. Используйте панель настроек справа для настройки внешнего вида ручек Безье
-4. Нажмите "Экспортировать SVG" для сохранения результата
+1. Open `index.html` in a modern web browser
+2. Drag and drop an SVG file or image into the upload area, or click to select
+3. Use the control panel on the right to customize Bézier handle appearance
+4. Click "Export SVG" to save the result
 
-## Технические детали
+## Technical Details
 
-- Парсинг SVG путей с поддержкой всех типов кривых Безье (кубические, квадратичные, smooth)
-- Автоматическое масштабирование для оптимального отображения
-- Объединение дублирующихся якорных точек
-- Полная поддержка относительных и абсолютных команд SVG
+- SVG path parsing with support for all Bézier curve types (cubic, quadratic, smooth)
+- Automatic scaling for optimal display
+- Merging of duplicate anchor points
+- Full support for relative and absolute SVG commands
+- Image tracing using ImageTracer.js for converting raster images to vectors
+- High-DPI canvas rendering for crisp display
 
-## Поддерживаемые команды SVG
+## Supported SVG Commands
 
 - `M`, `m` - Move to
 - `L`, `l` - Line to
@@ -37,23 +42,30 @@
 - `S`, `s` - Smooth cubic Bezier curve
 - `Q`, `q` - Quadratic Bezier curve
 - `T`, `t` - Smooth quadratic Bezier curve
+- `A`, `a` - Arc
 - `Z`, `z` - Close path
 
-## Структура проекта
+## Project Structure
 
 ```
 bezier/
-├── index.html          # Основной HTML файл
-├── styles.css          # Стили интерфейса
-├── bezier-parser.js    # Парсер SVG путей
-├── app.js              # Основная логика приложения
-└── README.md           # Документация
+├── index.html              # Main HTML file
+├── styles.css              # Interface styles
+├── bezier-parser.js        # SVG path parser
+├── app.js                  # Main application logic
+├── imagetracer.js          # Image tracing library
+├── fonts/                  # Custom fonts
+└── README.md               # Documentation
 ```
 
-## Совместимость
+## Compatibility
 
-Работает во всех современных браузерах, поддерживающих:
+Works in all modern browsers supporting:
 - Canvas API
 - File API
 - SVG DOM API
+- ES6+ JavaScript
 
+## License
+
+MIT

@@ -1459,19 +1459,31 @@ class BezierVisualizer {
         // Enable high quality rendering for handles
         this.ctx.imageSmoothingEnabled = true;
         this.ctx.imageSmoothingQuality = 'high';
-        this.ctx.globalAlpha = this.settings.handleOpacity;
         
         const size = this.settings.handleSize;
         const radius = size / 2;
         
         if (this.settings.handleShape === 'circle') {
-            // More visible handle - filled circle with white stroke
+            // Draw outer stroke first for better visibility
+            this.ctx.strokeStyle = '#ffffff';
+            this.ctx.lineWidth = this.settings.handleStrokeWidth + 1; // Slightly thicker for visibility
+            this.ctx.beginPath();
+            this.ctx.arc(pos.x, pos.y, radius + 1, 0, Math.PI * 2);
+            this.ctx.stroke();
+            
+            // Draw filled circle with opacity
+            this.ctx.globalAlpha = this.settings.handleOpacity;
             this.ctx.fillStyle = color;
+            this.ctx.beginPath();
+            this.ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+            this.ctx.fill();
+            
+            // Draw inner stroke
+            this.ctx.globalAlpha = 1;
             this.ctx.strokeStyle = '#ffffff';
             this.ctx.lineWidth = this.settings.handleStrokeWidth;
             this.ctx.beginPath();
             this.ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
-            this.ctx.fill();
             this.ctx.stroke();
             
             // Inner white dot for better contrast
@@ -1482,11 +1494,20 @@ class BezierVisualizer {
                 this.ctx.fill();
             }
         } else {
-            // Square handle - filled with white stroke
+            // Draw outer stroke first for better visibility
+            this.ctx.strokeStyle = '#ffffff';
+            this.ctx.lineWidth = this.settings.handleStrokeWidth + 1;
+            this.ctx.strokeRect(pos.x - radius - 1, pos.y - radius - 1, size + 2, size + 2);
+            
+            // Draw filled square with opacity
+            this.ctx.globalAlpha = this.settings.handleOpacity;
             this.ctx.fillStyle = color;
+            this.ctx.fillRect(pos.x - radius, pos.y - radius, size, size);
+            
+            // Draw inner stroke
+            this.ctx.globalAlpha = 1;
             this.ctx.strokeStyle = '#ffffff';
             this.ctx.lineWidth = this.settings.handleStrokeWidth;
-            this.ctx.fillRect(pos.x - radius, pos.y - radius, size, size);
             this.ctx.strokeRect(pos.x - radius, pos.y - radius, size, size);
             
             // Inner white square

@@ -1,4 +1,4 @@
-# Bézier Handles Visualizer
+# Curves - Bézier Handles Visualizer
 
 Professional web-based tool for visualizing and editing Bézier curves from SVG files. Built with a clean, modern UI and powerful features for vector graphics professionals.
 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Bézier Handle Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="canvas-wrapper">
+            <canvas id="canvas"></canvas>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">Drop SVG file here or click to select</p>
+                    <p class="upload-hint">Supports all SVG path commands (M, L, C, Q, S, T, etc.)</p>
+                    <input type="file" id="fileInput" accept=".svg" hidden>
+                </div>
+            </div>
+            <button class="panel-toggle-btn" id="panelToggleBtn" title="Show control panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="control-panel" id="controlPanel">
+            <div class="panel-header">
+                <h2 class="panel-title">Bézier Handles</h2>
+                <p class="panel-subtitle">built by jacotu</p>
+                <button class="close-btn" id="closeBtn" title="Close panel">×</button>
+            </div>
+
+            <div class="panel-content">
+                <div class="section">
+                    <h3 class="section-title">Handle Colors</h3>
+                    <div class="color-group">
+                        <label class="color-label">
+                            <span>Incoming Handles</span>
+                            <input type="color" id="handleInColor" value="#3b82f6" title="Incoming handle color">
+                        </label>
+                        <label class="color-label">
+                            <span>Outgoing Handles</span>
+                            <input type="color" id="handleOutColor" value="#ef4444" title="Outgoing handle color">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Anchor Points</h3>
+                    <div class="color-group">
+                        <label class="color-label">
+                            <span>Anchor Color</span>
+                            <input type="color" id="anchorColor" value="#10b981" title="Anchor point color">
+                        </label>
+                        <label class="select-label">
+                            <span>Shape</span>
+                            <select id="anchorShape" title="Anchor point shape">
+                                <option value="circle">Circle</option>
+                                <option value="square">Square</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Bézier Handles</h3>
+                    <div class="color-group">
+                        <label class="select-label">
+                            <span>Handle Shape</span>
+                            <select id="handleShape" title="Handle shape">
+                                <option value="circle">Circle</option>
+                                <option value="square">Square</option>
+                            </select>
+                        </label>
+                        <label class="slider-label">
+                            <span>Handle Size</span>
+                            <input type="range" id="handleSize" min="4" max="12" value="6" title="Handle size">
+                            <span class="slider-value" id="handleSizeValue">6</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Vector Object</h3>
+                    <div class="color-group">
+                        <label class="color-label">
+                            <span>Fill</span>
+                            <input type="color" id="fillColor" value="#ffffff" title="Fill color">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="fillEnabled" checked title="Enable fill">
+                                <span class="checkbox-label">Enable</span>
+                            </div>
+                        </label>
+                        <label class="color-label">
+                            <span>Stroke</span>
+                            <input type="color" id="strokeColor" value="#000000" title="Stroke color">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="strokeEnabled" checked title="Enable stroke">
+                                <span class="checkbox-label">Enable</span>
+                            </div>
+                        </label>
+                        <label class="slider-label">
+                            <span>Stroke Width</span>
+                            <input type="range" id="strokeWidth" min="0.5" max="10" step="0.5" value="1" title="Stroke width">
+                            <span class="slider-value" id="strokeWidthValue">1</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Connection Lines</h3>
+                    <div class="color-group">
+                        <label class="color-label">
+                            <span>Line Color</span>
+                            <input type="color" id="lineColor" value="#94a3b8" title="Connection line color">
+                        </label>
+                        <label class="slider-label">
+                            <span>Opacity</span>
+                            <input type="range" id="lineOpacity" min="0" max="100" value="50" title="Line opacity">
+                            <span class="slider-value" id="lineOpacityValue">50%</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Navigation</h3>
+                    <div class="info-text">
+                        <p><strong>Mouse Wheel</strong> - Zoom in/out</p>
+                        <p><strong>Ctrl + Drag</strong> - Pan canvas</p>
+                        <p><strong>Two Fingers</strong> - Zoom (touch)</p>
+                        <p><strong>One Finger</strong> - Pan (touch)</p>
+                    </div>
+                    <div class="scale-info">
+                        <span>Zoom: </span>
+                        <span id="scaleValue">100%</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="button-group">
+                        <button class="export-btn" id="exportBtn" title="Export SVG with handles">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Export SVG
+                        </button>
+                        <button class="secondary-btn" id="resetViewBtn" title="Reset zoom and pan">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                                <path d="M21 3v5h-5"></path>
+                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                                <path d="M3 21v-5h5"></path>
+                            </svg>
+                            Reset View
+                        </button>
+                        <button class="secondary-btn" id="clearBtn" title="Clear and load new file">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="bezier-parser.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
